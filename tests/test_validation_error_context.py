@@ -1,3 +1,4 @@
+import logging
 from fastapi import FastAPI, Request, WebSocket
 from fastapi.exceptions import (
     RequestValidationError,
@@ -89,7 +90,7 @@ def test_request_validation_error_includes_endpoint_context():
     try:
         client.get("/users/invalid")
     except Exception:
-        pass
+        logging.exception("Exception during client request")
 
     assert captured_exception.exception is not None
     error_str = str(captured_exception.exception)
@@ -102,7 +103,7 @@ def test_response_validation_error_includes_endpoint_context():
     try:
         client.get("/items/")
     except Exception:
-        pass
+        logging.exception("Exception occurred during client.get('/items/')")
 
     assert captured_exception.exception is not None
     error_str = str(captured_exception.exception)
@@ -116,7 +117,7 @@ def test_websocket_validation_error_includes_endpoint_context():
         with client.websocket_connect("/ws/invalid"):
             pass  # pragma: no cover
     except Exception:
-        pass
+        logging.exception("WebSocket connection failed during validation error test")
 
     assert captured_exception.exception is not None
     error_str = str(captured_exception.exception)
@@ -129,7 +130,7 @@ def test_subapp_request_validation_error_includes_endpoint_context():
     try:
         client.get("/sub/items/")
     except Exception:
-        pass
+        logging.exception("Exception occurred during request")
 
     assert captured_exception.exception is not None
     error_str = str(captured_exception.exception)
@@ -143,7 +144,7 @@ def test_subapp_websocket_validation_error_includes_endpoint_context():
         with client.websocket_connect("/sub/ws/invalid"):
             pass  # pragma: no cover
     except Exception:
-        pass
+        logging.exception("WebSocket connection failed as expected during validation error test")
 
     assert captured_exception.exception is not None
     error_str = str(captured_exception.exception)
