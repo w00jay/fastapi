@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta, timezone
+import os
 
 import jwt
 from fastapi import Depends, FastAPI, HTTPException, status
@@ -9,7 +10,7 @@ from pydantic import BaseModel
 
 # to get a string like this run:
 # openssl rand -hex 32
-SECRET_KEY = "09d25e094faa6ca2556c818166b7a9563b93f7099f6f0f4caa6cf63b88e8d3e7"
+SECRET_KEY = os.environ.get('SECRET_KEY')
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
@@ -130,7 +131,7 @@ async def login_for_access_token(
     access_token = create_access_token(
         data={"sub": user.username}, expires_delta=access_token_expires
     )
-    return Token(access_token=access_token, token_type="bearer")
+    return Token(access_token=access_token, token_type=os.environ.get("OAUTH2_TOKEN_TYPE", "bearer"))
 
 
 @app.get("/users/me/")

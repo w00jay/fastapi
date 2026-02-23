@@ -1,9 +1,10 @@
+import os
 from typing import Annotated
 
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
-fake_secret_token = "coneofsilence"
+fake_secret_token = os.environ.get("SECRET_TOKEN")
 
 fake_db = {
     "foo": {"id": "foo", "title": "Foo", "description": "There goes my hero"},
